@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Class Schedule - FitnessPro{% endblock %}
+
+{% block content %}
+    
+    <h2 class="mt-4">Available Classes</h2>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Class Name</th>
+                    <th>Time</th>
+                    <th>Trainer</th>
+                    <th>Spots Left</th>
+                    <th>Action (Tests Transaction)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cls in classes %}
+                    <tr>
+                        <td>{{ cls.name }}</td>
+                        <td>{{ cls.class_time.strftime('%Y-%m-%d %I:%M %p') }}</td>
+                        <td>{{ cls.trainer_name }}</td>
+                        <td>{{ cls.spots_available }}</td>
+                        <td>
+                            {% if session['member_id'] %}
+                                <form action="{{ url_for('book_class', schedule_id=cls.schedule_id) }}" method="POST">
+                                    <button type="submit" class="btn btn-success btn-sm">Book</button>
+                                </form>
+                            {% else %}
+                                <a href="{{ url_for('login') }}" class="btn btn-primary btn-sm">Login to Book</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center">No classes available at this time.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}
